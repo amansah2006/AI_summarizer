@@ -14,7 +14,32 @@ with st.sidebar:
     st.header("Settings")
     demo_mode = st.toggle("Demo Mode (No API Key)", value=False)
     api_key_input = st.text_input("Gemini API Key (optional if in .env)", type="password")
-    language = st.selectbox("Summary Language", ["English", "Hinglish", "Hindi"])
+    languages = [
+        "English",
+        "Hinglish",
+        "Hindi (हिन्दी)",
+        "Bengali (বাংলা)",
+        "Marathi (मराठी)",
+        "Tamil (தமிழ்)",
+        "Telugu (తెలుగు)",
+        "Gujarati (ગુજરાતી)",
+        "Punjabi (ਪੰਜਾਬੀ)",
+        "Urdu (اردو)",
+        "Kannada (ಕನ್ನಡ)",
+        "Malayalam (മലയാളം)",
+        "Spanish (Español)",
+        "French (Français)",
+        "German (Deutsch)",
+        "Japanese (日本語)",
+        "Korean (한국어)",
+        "Arabic (العربية)",
+        "Other (Custom)",
+    ]
+    selected_lang = st.selectbox("Summary Language", languages)
+    if selected_lang == "Other (Custom)":
+        language = st.text_input("Type any language", placeholder="e.g., Bhojpuri, Russian, Italian...") or "English"
+    else:
+        language = selected_lang
     max_articles = st.slider("Number of Articles", 3, 10, 5)
 
 topic = st.text_input(
